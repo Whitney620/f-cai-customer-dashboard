@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>F-CAI客群四象限深色看板</title>
+    <style>
+        *{
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+        /*深色全屏渐变背景，科技黑蓝底色*/
+        body {
+            background: linear-gradient(145deg,#050b1b,#0f172a,#132240);
+            padding:42px 36px;
+            min-height:100vh;
+        }
+        /*顶部标题区域*/
+        .page-header{
+            text-align:center;
+            margin-bottom:36px;
+        }
+        .main-title{
+            font-size:33px;
+            font-weight:700;
+            /*冰蓝渐变发光标题*/
+            background:linear-gradient(90deg,#40bfff,#36e2d9);
+            -webkit-background-clip:text;
+            color:transparent;
+            letter-spacing:2px;
+        }
+        .title-line{
+            width:180px;
+            height:3px;
+            margin:13px auto;
+            border-radius:3px;
+            background:linear-gradient(90deg,#40bfff,#36e2d9);
+            box-shadow: 0 0 8px #40bfff55;
+        }
+        .sub-desc{
+            color:#a2b4d8;
+            font-size:15px;
+            margin-top:9px;
+        }
+        /*顶部4栏KPI卡片布局*/
+        .kpi-wrap{
+            display:grid;
+            grid-template-columns: repeat(4,1fr);
+            gap:24px;
+            margin-bottom:32px;
+        }
+        /*深色毛玻璃卡片、细发光边框*/
+        .kpi-card{
+            background: rgba(22,35,65,0.55);
+            backdrop-filter: blur(12px);
+            border-radius:16px;
+            padding:24px;
+            border:1px solid rgba(82,180,255,0.22);
+            box-shadow: 0 6px 22px rgba(0,70,160,0.18),inset 0 1px 0 rgba(255,255,255,0.06);
+            transition:all 0.35s ease;
+        }
+        /*四个卡片侧边区分色*/
+        .kpi-card:nth-child(1){border-left:4px solid #40bfff;}
+        .kpi-card:nth-child(2){border-left:4px solid #36e2d9;}
+        .kpi-card:nth-child(3){border-left:4px solid #ff9538;}
+        .kpi-card:nth-child(4){border-left:4px solid #36e989;}
+        /*hover上浮+外围微光*/
+        .kpi-card:hover{
+            transform:translateY(-6px);
+            border-color:rgba(82,180,255,0.55);
+            box-shadow: 0 12px 32px rgba(0,90,190,0.28),0 0 16px rgba(64,191,255,0.15);
+        }
+        .kpi-name{
+            color:#b2c7e8;
+            font-size:14px;
+        }
+        .kpi-num{
+            font-size:30px;
+            font-weight:bold;
+            color:#ffffff;
+            margin-top:9px;
+        }
+        /*图表外层深色玻璃卡片*/
+        .wrap-box {
+            background: rgba(18,29,54,0.58);
+            backdrop-filter: blur(14px);
+            border-radius:18px;
+            box-shadow: 0 8px 36px rgba(0,45,110,0.22),inset 0 1px 0 rgba(255,255,255,0.05);
+            padding:34px;
+            border:1px solid rgba(70,175,255,0.2);
+        }
+        .tableauPlaceholder {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <!--头部标题-->
+    <div class="page-header">
+        <h1 class="main-title">F-CAI四象限客群分布分析看板</h1>
+        <div class="title-line"></div>
+        <p class="sub-desc">依据消费频次&CAI活跃度划分四大客群：低活低价｜高活低价｜高活高价｜流失高价</p>
+    </div>
+
+    <!--KPI指标卡片-->
+    <div class="kpi-wrap">
+        <div class="kpi-card">
+            <div class="kpi-name">总客群数量</div>
+            <div class="kpi-num">12864</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-name">高价值活跃客群</div>
+            <div class="kpi-num">3692</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-name">沉睡流失客群</div>
+            <div class="kpi-num">5217</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-name">客群活跃率</div>
+            <div class="kpi-num">38.52%</div>
+        </div>
+    </div>
+
+    <!--Tableau嵌入区域（链接不用改动）-->
+    <div class="wrap-box">
+        <div class='tableauPlaceholder' id='viz1780671186558' style='position: relative'>
+            <noscript>
+                <a href='#'>
+                    <img alt='F-CAI 四象限客群分布' src='https://public.tableau.com/static/images/F-/F-CAIdemo/F-CAI/1_rss.png' style='border: none' />
+                </a>
+            </noscript>
+            <object class='tableauViz' style='display:none;'>
+                <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+                <param name='embed_code_version' value='3' />
+                <param name='site_root' value='' />
+                <param name='name' value='F-CAIdemo&#47;F-CAI' />
+                <param name='tabs' value='no' />
+                <param name='toolbar' value='no' />
+                <param name='static_image' value='https://public.tableau.com/static/images/F-/F-CAIdemo/F-CAI/1.png' />
+                <param name='animate_transition' value='yes' />
+                <param name='display_static_image' value='yes' />
+                <param name='display_spinner' value='yes' />
+                <param name='display_overlay' value='yes' />
+                <param name='display_count' value='no' />
+                <param name='language' value='zh-CN' />
+            </object>
+        </div>
+
+        <script type='text/javascript'>
+            var divElement = document.getElementById('viz1780671186558');
+            var vizElement = divElement.getElementsByTagName('object')[0];
+            vizElement.style.width = '100%';
+            vizElement.style.height = '840px';
+            var scriptElement = document.createElement('script');
+            scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+            vizElement.parentNode.insertBefore(scriptElement, vizElement);
+        </script>
+    </div>
+</body>
+</html>
